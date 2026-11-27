@@ -11,7 +11,7 @@ Knowledge graph del proyecto, consultable por los agentes sin releer el código.
 | Agente `graphify` (subagent) | `~/.config/opencode/agents/graphify.md` | global, **hereda el modelo** de la sesión |
 | Plugin de aviso | `~/.config/opencode/plugins/graphify.js` | global, 1 recordatorio por sesión |
 | Servidor MCP `graphify` | `abys-gestion/opencode.json` → `mcp.servers.graphify` | solo este proyecto |
-| Grafo | `abys-gestion/graphify-out/graph.json` | 2.937 nodos · 9.155 aristas · 202 comunidades |
+| Grafo | `abys-gestion/graphify-out/graph.json` | 3.074 nodos · 9.746 aristas · 210 comunidades |
 
 El grafo se construyó con `--code-only` (AST local, sin LLM). `graphify-out/` **se versiona**
 a propósito (solo se ignora `graphify-out/cache/`), para consultar el grafo en cualquier máquina
