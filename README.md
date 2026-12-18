@@ -160,7 +160,7 @@ Ver [`docs/graphify.md`](docs/graphify.md) para el uso desde agentes (subagente/
 
 ## Estado
 
-- Versión de la app: **1.0.0** (`versionName`), alineada con Abys 1.0.0.
+- Versión de la app: **1.1.0** (`versionName`, `versionCode 2`), con paridad funcional sobre Abys 1.0.0.
 - Verificación actual: **97 tests / 14 suites**, `assembleDebug` OK y `lintDebug` con
   **0 errores / 50 warnings**.
 - `Abys/` es el repositorio de referencia (backend + web) y **no se modifica** desde este proyecto.

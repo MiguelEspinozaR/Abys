@@ -6,6 +6,8 @@ y este proyecto sigue [SemVer](https://semver.org/lang/es/).
 
 ## [No publicado]
 
+## [1.1.0] - 2026-12-18
+
 ### Añadido
 
 - **Herramientas del calendario en Registrar**: barra segmentada **Trabajo / Pago / Quitar**
@@ -19,6 +21,11 @@ y este proyecto sigue [SemVer](https://semver.org/lang/es/).
 - En Registrar no había forma de fijar la **fecha de pago** desde el calendario: el callback
   existía pero el día solo se marcaba/quitaba con toque y toque largo. Ahora se usa la
   herramienta `Pago` como en la web.
+
+### Verificación
+
+- `:app:testDebugUnitTest` → 97 tests / 14 suites, 0 fallos.
+- `:app:assembleDebug` → OK; `:app:lintDebug` → 0 errores / 50 warnings.
 
 ## [1.0.0] - 2026-11-27
 
