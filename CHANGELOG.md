@@ -6,6 +6,20 @@ y este proyecto sigue [SemVer](https://semver.org/lang/es/).
 
 ## [No publicado]
 
+### Añadido
+
+- **Herramientas del calendario en Registrar**: barra segmentada **Trabajo / Pago / Quitar**
+  sobre el calendario, como `CalendarioDias` del web. El toque en un día aplica la herramienta
+  activa (`Trabajo` alterna el día trabajado, `Pago` fija la fecha de pago y `Quitar` elimina el
+  día y limpia la fecha de pago si coincidía). Tras guardar, la herramienta vuelve a `Trabajo`.
+- Tests de `RegistrarViewModel` para el despacho de las tres herramientas.
+
+### Corregido
+
+- En Registrar no había forma de fijar la **fecha de pago** desde el calendario: el callback
+  existía pero el día solo se marcaba/quitaba con toque y toque largo. Ahora se usa la
+  herramienta `Pago` como en la web.
+
 ## [1.0.0] - 2026-11-27
 
 Alineación con **Abys 1.0.0** y cierre de los flujos que faltaban para usar la app de punta a punta.

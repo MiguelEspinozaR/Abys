@@ -22,7 +22,7 @@ sincroniza en segundo plano.
 | Pantalla | Equivalente web | Qué hace |
 |---|---|---|
 | **Dashboard** | `/` | KPIs de 30 días e histórico, gráficos semanal/mensual/anual, distribución por fuente, historial. Calculado localmente sobre Room. |
-| **Registrar** | `/registrar` | Alta de pagos con un **monto por día trabajado** (total derivado), modo detallado o distribuido (`preciso`/`redondeado`/`enteros`), calendario con puntos por fuente, notas y comprobante opcional. Tras guardar permanece en la pantalla con el formulario limpio. |
+| **Registrar** | `/registrar` | Alta de pagos con un **monto por día trabajado** (total derivado), modo detallado o distribuido (`preciso`/`redondeado`/`enteros`), calendario con herramientas **Trabajo / Pago / Quitar** y puntos por fuente, notas y comprobante opcional. Tras guardar permanece en la pantalla con el formulario limpio. |
 | **Ingresos** | `/ingresos` | Listado con filtros (rango, fuente, método), detalle expandible, edición, borrado, miniatura y **zoom del comprobante**, generación de split. |
 | **Splits** | `/splits` | Cálculo por fuente, pendiente por cuenta, "Ver datos", selección de transferencias y **Realizar (N)** en dos pasos. La cuenta **General (reserva)** no suma al pendiente. |
 | **Configuración** | `/configuracion` | CRUD de **cuentas** (tasa, historial, QR) y **fuentes** (color, split automático, logo), modo de cálculo por defecto, defaults de registro y pestaña **App**. |
@@ -161,7 +161,7 @@ Ver [`docs/graphify.md`](docs/graphify.md) para el uso desde agentes (subagente/
 ## Estado
 
 - Versión de la app: **1.0.0** (`versionName`), alineada con Abys 1.0.0.
-- Verificación actual: **93 tests / 13 suites**, `assembleDebug` OK y `lintDebug` con
+- Verificación actual: **97 tests / 14 suites**, `assembleDebug` OK y `lintDebug` con
   **0 errores / 50 warnings**.
 - `Abys/` es el repositorio de referencia (backend + web) y **no se modifica** desde este proyecto.
 

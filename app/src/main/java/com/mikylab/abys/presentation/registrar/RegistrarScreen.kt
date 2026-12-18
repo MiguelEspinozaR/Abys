@@ -1,19 +1,20 @@
 package com.mikylab.abys.presentation.registrar
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -21,6 +22,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.CleaningServices
+import androidx.compose.material.icons.filled.EventAvailable
+import androidx.compose.material.icons.filled.Payments
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenuItem
@@ -79,11 +83,10 @@ import java.time.YearMonth
  *
  * Registro **híbrido** de montos por día: calendario con 3 herramientas (Trabajo / Pago / Quitar),
  * modo Detallado (monto por día) o Distribuido (total repartido equitativamente).
- * Sin OCR: el comprobante no extrae datos (R: v0.3.0 sin OCR); la subida es una mejora posterior.
+ * Sin OCR: el comprobante se adjunta y se sube, pero no extrae datos (v0.3.0).
  */
 @OptIn(
     ExperimentalMaterial3Api::class,
-    ExperimentalFoundationApi::class,
     androidx.compose.foundation.layout.ExperimentalLayoutApi::class,
 )
 @Composable
@@ -135,8 +138,15 @@ fun RegistrarScreen(
         // ── Calendario ────────────────────────────────────────────────────────
         Card(modifier = Modifier.fillMaxWidth()) {
             Column(modifier = Modifier.padding(12.dp)) {
+                // Herramientas del calendario (CalendarioDias del web): el toque aplica la activa.
+                HerramientasCalendario(
+                    herramienta = state.herramienta,
+                    onSeleccionar = viewModel::seleccionarHerramienta,
+                )
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 4.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -160,9 +170,7 @@ fun RegistrarScreen(
                     fechaPago = state.fechaPago,
                     yaFechasPago = state.yaFechasPago,
                     fuentesPorDia = state.fuentesPorDia,
-                    onMarcar = viewModel::marcarDia,
-                    onQuitar = viewModel::quitarDia,
-                    onFechaPago = viewModel::cambiarFechaPago,
+                    onTocarDia = viewModel::tocarDia,
                 )
 
                 // Leyenda y contador (CalendarioDias del web).
@@ -584,13 +592,78 @@ private fun LeyendaCalendario(color: Color, texto: String) {
 }
 
 /**
- * Calendario mensual con las 3 herramientas del web:
- * toque corto = trabajo/pago según la herramienta, toque largo = quitar.
+ * Barra de herramientas del calendario, equivalente a `HERRAMIENTAS` de `CalendarioDias`
+ * en el web: Trabajo, Pago y Quitar. La activa decide qué hace el toque en un día.
+ */
+@Composable
+private fun HerramientasCalendario(
+    herramienta: HerramientaCalendario,
+    onSeleccionar: (HerramientaCalendario) -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f))
+            .padding(3.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp),
+    ) {
+        HerramientaCalendario.entries.forEach { opcion ->
+            val seleccionada = opcion == herramienta
+            Row(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(8.dp))
+                    .background(
+                        if (seleccionada) {
+                            MaterialTheme.colorScheme.surface
+                        } else {
+                            Color.Transparent
+                        },
+                    )
+                    .clickable { onSeleccionar(opcion) }
+                    .padding(vertical = 6.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = when (opcion) {
+                        HerramientaCalendario.TRABAJO -> Icons.Filled.EventAvailable
+                        HerramientaCalendario.PAGO -> Icons.Filled.Payments
+                        HerramientaCalendario.QUITAR -> Icons.Filled.CleaningServices
+                    },
+                    contentDescription = null,
+                    modifier = Modifier.size(14.dp),
+                    tint = if (seleccionada) {
+                        MaterialTheme.colorScheme.onSurface
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(
+                    text = opcion.label,
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = if (seleccionada) FontWeight.SemiBold else FontWeight.Normal,
+                    color = if (seleccionada) {
+                        MaterialTheme.colorScheme.onSurface
+                    } else {
+                        MaterialTheme.colorScheme.onSurfaceVariant
+                    },
+                    maxLines = 1,
+                )
+            }
+        }
+    }
+}
+
+/**
+ * Calendario mensual: el toque aplica la herramienta activa (Trabajo alterna el día, Pago
+ * fija la fecha de pago y Quitar elimina), igual que `CalendarioDias` del web.
  *
  * v0.4.0: puntos por día (verde = día nuevo, ámbar = fecha de pago ya registrada y hasta
  * 3 fuentes del día cuando no es un día seleccionado).
  */
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CalendarioMes(
     mes: YearMonth,
@@ -598,9 +671,7 @@ private fun CalendarioMes(
     fechaPago: LocalDate,
     yaFechasPago: Set<LocalDate>,
     fuentesPorDia: FuentesPorDia,
-    onMarcar: (LocalDate) -> Unit,
-    onQuitar: (LocalDate) -> Unit,
-    onFechaPago: (LocalDate) -> Unit,
+    onTocarDia: (LocalDate) -> Unit,
 ) {
     val diasCabecera = listOf("lu", "ma", "mi", "ju", "vi", "sá", "do")
     val primerDia = mes.atDay(1)
@@ -664,10 +735,7 @@ private fun CalendarioMes(
                                             },
                                             shape = CircleShape,
                                         )
-                                        .combinedClickable(
-                                            onClick = { onMarcar(fecha) },
-                                            onLongClick = { onQuitar(fecha) },
-                                        ),
+                                        .clickable { onTocarDia(fecha) },
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Text(

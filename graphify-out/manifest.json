@@ -2100,15 +2100,15 @@
     "semantic_hash": ""
   },
   "app/src/main/java/com/mikylab/abys/presentation/registrar/RegistrarScreen.kt": {
-    "mtime": 1795811246.262197,
-    "seen": 1795812529.0106988,
-    "ast_hash": "cbd1b02d7102eb2faf95dbd5a1e36b26",
+    "mtime": 1797629005.5997052,
+    "seen": 1797629181.7542522,
+    "ast_hash": "fb63104ff68fb48633a598d2d75bc84e",
     "semantic_hash": ""
   },
   "app/src/main/java/com/mikylab/abys/presentation/registrar/RegistrarViewModel.kt": {
-    "mtime": 1795811222.2946692,
-    "seen": 1795812529.0106995,
-    "ast_hash": "f7fc611d15aa219c326928130e9eab65",
+    "mtime": 1797628975.5360239,
+    "seen": 1797629181.754254,
+    "ast_hash": "69b64e1d651fc89e78d1be726bec5691",
     "semantic_hash": ""
   },
   "app/src/main/java/com/mikylab/abys/presentation/splits/SplitsScreen.kt": {
@@ -2550,15 +2550,15 @@
     "semantic_hash": ""
   },
   "CHANGELOG.md": {
-    "mtime": 1795812472.571974,
-    "seen": 1795812529.0107725,
-    "ast_hash": "361c8ad6b8283ccd9e5467832bd3a83d",
+    "mtime": 1797629102.6091614,
+    "seen": 1797629181.7543485,
+    "ast_hash": "eb3fb7cb03a1198a65d11ce474729f24",
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795812462.3360598,
-    "seen": 1795812529.0107734,
-    "ast_hash": "965a979816542b0e74ef168d506ecebd",
+    "mtime": 1797629112.9926221,
+    "seen": 1797629181.7543497,
+    "ast_hash": "2a0109490e7ed5755983ab6ecf90762b",
     "semantic_hash": ""
   },
   "docs/api-contract.md": {
@@ -2574,9 +2574,9 @@
     "semantic_hash": ""
   },
   "docs/feature-matrix.md": {
-    "mtime": 1795811329.7414055,
-    "seen": 1795812529.0107765,
-    "ast_hash": "59cf3caa5ad13993816519ad69e859bc",
+    "mtime": 1797629054.2504315,
+    "seen": 1797629181.754354,
+    "ast_hash": "c3688ebecb388016973df372932c9e6a",
     "semantic_hash": ""
   },
   "docs/graphify.md": {
@@ -2589,6 +2589,12 @@
     "mtime": 1795494435.6257994,
     "seen": 1795812529.0107787,
     "ast_hash": "dc0fcda99f15fa8e30267a6afc09bf25",
+    "semantic_hash": ""
+  },
+  "app/src/test/java/com/mikylab/abys/presentation/registrar/RegistrarViewModelTest.kt": {
+    "mtime": 1797629078.9123893,
+    "seen": 1797629181.7542746,
+    "ast_hash": "197a1241b19d92d58a1f6026dd9fb3cf",
     "semantic_hash": ""
   },
   "Abys/web/package-lock.json": {

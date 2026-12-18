@@ -33,6 +33,16 @@ import java.time.LocalDate
 import java.time.YearMonth
 import javax.inject.Inject
 
+/**
+ * Herramientas del calendario de Registrar (equivalente a `Herramienta` de `CalendarioDias`
+ * en el web): con una activa, el toque en un día marca trabajo, fija la fecha de pago o quita.
+ */
+enum class HerramientaCalendario(val label: String) {
+    TRABAJO("Trabajo"),
+    PAGO("Pago"),
+    QUITAR("Quitar"),
+}
+
 /** Estado unidireccional del formulario de registro de pago (v0.3.0). */
 data class RegistrarUiState(
     val fuentes: List<Fuente> = emptyList(),
@@ -48,6 +58,8 @@ data class RegistrarUiState(
     /** Ruta local del comprobante elegido (se sube al guardar; opcional). */
     val comprobanteRuta: String? = null,
     val fechaPago: LocalDate = LaPaz.hoy(),
+    /** Herramienta activa del calendario (Trabajo / Pago / Quitar), como el web. */
+    val herramienta: HerramientaCalendario = HerramientaCalendario.TRABAJO,
     val diasTrabajados: Set<LocalDate> = emptySet(),
     val mesCalendario: YearMonth = YearMonth.from(LaPaz.hoy()),
     /** Puntos por fuente del calendario (v0.4.0). */
@@ -264,6 +276,23 @@ class RegistrarViewModel @Inject constructor(
         estado.copy(mesCalendario = estado.mesCalendario.plusMonths(delta.toLong()))
     }
 
+    /** Cambia la herramienta activa del calendario (no modifica el formulario). */
+    fun seleccionarHerramienta(herramienta: HerramientaCalendario) {
+        _uiState.update { it.copy(herramienta = herramienta) }
+    }
+
+    /**
+     * Toque en un día del calendario: aplica la herramienta activa, igual que `marcarDia`
+     * del web (`trabajo` alterna el día, `pago` fija la fecha de pago y `quitar` lo elimina).
+     */
+    fun tocarDia(fecha: LocalDate) {
+        when (_uiState.value.herramienta) {
+            HerramientaCalendario.TRABAJO -> marcarDia(fecha)
+            HerramientaCalendario.PAGO -> cambiarFechaPago(fecha)
+            HerramientaCalendario.QUITAR -> quitarDia(fecha)
+        }
+    }
+
     /** Herramienta "Trabajo": alterna el día trabajado (y su monto en modo detallado). */
     fun marcarDia(fecha: LocalDate) {
         usuarioEdito = true
@@ -341,6 +370,7 @@ class RegistrarViewModel @Inject constructor(
                             totalDistribuidoTexto = "",
                             notas = "",
                             fechaPago = LaPaz.hoy(),
+                            herramienta = HerramientaCalendario.TRABAJO,
                             diasTrabajados = emptySet(),
                             mesCalendario = YearMonth.from(LaPaz.hoy()),
                         )

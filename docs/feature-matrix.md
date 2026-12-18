@@ -95,7 +95,7 @@ sobre Room** con la semántica del backend v0.3.0 (`DashboardDao`), agrupando po
 |---|---|---|
 | Título | "Registrar pago" + "Marca los días trabajados en el calendario y elige cómo cargar los montos." | idem |
 | Layout | 2 columnas (calendario \| formulario) | Columna con scroll: calendario arriba y formulario abajo (móvil) |
-| Calendario | 3 herramientas: **Trabajo**, **Pago**, **Quitar** | Toque corto = marcar día trabajado; toque largo = quitar (adaptación móvil) |
+| Calendario | 3 herramientas: **Trabajo**, **Pago**, **Quitar**; el toque en un día aplica la activa | idem: barra `HerramientasCalendario` sobre el calendario (`EventAvailable` / `Payments` / `CleaningServices`) y `RegistrarViewModel.tocarDia` despacha a marcar/fecha de pago/quitar |
 | Marcadores | verde = día trabajado, ámbar = fecha de pago | `Box` con color + leyenda |
 | **Puntos de fuentes (v0.4.0)** | Hasta 3 puntos por día con el color de cada fuente que tuvo días trabajados ese día (orden: total desc, `fuente_id` asc); leyenda "Fuentes"; verde/ámbar no cuentan para el límite | `domain/registrar/FuentesDots.kt` + puntos de 4 dp en `CalendarioMes`; leyenda `FlowRow` |
 | **Defaults de registro (v0.4.0)** | `metodo_default` y `modo_default` de `GET /settings/registrar`; se aplican **una vez** al abrir el formulario, salvo que el usuario ya haya editado | `RegistrarViewModel` combina settings de registro + split (redondeo) y aplica una sola vez |
@@ -118,7 +118,8 @@ push; el worker envía `POST /pagos` con los días `{fecha, monto_enteros}` y **
 ### 3.1 OCR — decisión del proyecto
 
 **Eliminado en v0.3.0** (el web dejó de usar OCR: el registro es híbrido y manual).
-No se implementa en Android; la captura de imagen queda como mejora posterior con Photo Picker.
+Android no implementa OCR; el comprobante se adjunta con Photo Picker y se sube como multipart
+(implementado en v1.0.0).
 
 ---
 
